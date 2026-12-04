@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | Concert-Central</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="logo">CONCERT-CENTRAL</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="concerts.html">All Shows</a></li>
+      <li><a href="contact.html">VIP & Support</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div style="max-width: 650px; margin: 0 auto;">
+      <h1 style="margin-bottom: 0.5rem;">Complete Your Pass</h1>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">Digital mobile tickets will be issued immediately upon confirmation.</p>
+
+      <div class="panel" style="margin-bottom: 2rem;">
+        <h2>Order Summary</h2>
+        <div class="summary-row"><span>Artist</span><strong id="summary-artist" style="color: var(--text-main);">—</strong></div>
+        <div class="summary-row"><span>Ticket Tier</span><span id="summary-tier">—</span></div>
+        <div class="summary-row"><span>Quantity</span><span id="summary-qty">1</span></div>
+        <div class="summary-total"><span>Total Due</span><span id="summary-total" style="color: var(--accent-gold);">$0.00</span></div>
+      </div>
+
+      <form id="checkout-form" class="panel">
+        <h2>Attendee & Payment Details</h2>
+        <div class="form-group">
+          <label for="full-name">Full Name (Matches Photo ID)</label>
+          <input type="text" id="full-name" placeholder="e.g., Alex Morgan" required />
+        </div>
+        <div class="form-group">
+          <label for="attendee-email">Email for Mobile QR Pass</label>
+          <input type="email" id="attendee-email" placeholder="alex@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="payment-method">Payment Method</label>
+          <select id="payment-method">
+            <option value="card">Credit / Debit Card</option>
+            <option value="apple">Apple Pay</option>
+            <option value="interac">Interac e-Transfer</option>
+            <option value="other">Other Payment Method</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-concert" style="width: 100%; margin-top: 1rem;">Confirm & Issue Tickets</button>
+        <div id="checkout-feedback" class="feedback-msg"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Concert-Central Live Entertainment.</p>
+  </footer>
+
+  <script src="js/tickets.js"></script>
+</body>
+</html>

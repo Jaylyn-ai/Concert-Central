@@ -1,162 +1,92 @@
 <!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Concert Central | Discover Your Next Concert</title>
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concert-Central | Live Arena & Tour Experiences</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-
 <body>
-    <header class="header">
-    <a href="index.html" class="logo">CONCERT<span>CENTRAL</span></a>
+  <nav>
+    <a href="index.html" class="logo">CONCERT-CENTRAL</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="concerts.html">All Shows</a></li>
+      <li><a href="contact.html">VIP & Support</a></li>
+      <li><a href="checkout.html">Checkout</a></li>
+    </ul>
+  </nav>
 
-    <nav class="navbar">
-        <a href="index.html" class="active">Home</a>
-        <a href="laufey.html">Laufey</a>
-        <a href="justinb.html">Justin Bieber</a>
-        <a href="tems.html">Tems</a>
-        <a href="concerts.html">Concerts</a>
-        <a href="contact.html">Contact</a>
-    </nav>
-    </header>
+  <main>
+    <section class="hero">
+      <div class="badge">
+        LIVE 2026 WORLD TOURS
+        <span class="equalizer"><span></span><span></span><span></span><span></span></span>
+      </div>
+      <h1>Feel Every Beat.<br />Front Row Access.</h1>
+      <p>Your backstage pass to sold-out stadium nights, intimate jazz sessions, and electric alté performances.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="concerts.html" class="btn-concert">Explore Tour Lineup</a>
+        <a href="#featured" class="btn-outline">Featured Headliners</a>
+      </div>
+    </section>
 
-    <main>
-        <section class="hero">
-            <div class="hero-content">
-                <p class="eyebrow">YOUR MUSIC. YOUR VIBE. YOUR EXPERIENCE.</p>
-
-                <h1>LIVE MUSIC.<br>
-                <span>UNFORGETTABLE</span><br>
-                MOMENTS.
-                </h1>
-
-                <p class="hero-description">
-                    Discover your favorite artists, explore upcoming concerts
-                    and find the music fantasy you've been waiting for.
-                    Your next unforgettable night starts here.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="concerts.html" class="btn btn-primary">
-                        Explore Concerts
-                    </a>
-
-                    <a href="#artists" class="btn btn-outline">
-                        Discover Artists
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section class="intro">
-            <p class="section-label">WELCOME TO CONCERT CENTRAL</p>
-            <h2>Where Music Brings Us Together</h2>
-
-            <p>
-                Concert Central is your destination for discovering your favorite music artists and exploring the 
-                world of live entertainment. Whether you enjoy pop,R&B, Reggae, or other music genres,
-                we make it easier to find artists you love and learn about their concert experiences.
-            </p>
-        </section>
-
-        <section class="artists-section" id="artists">
-            <div class="section-heading">
-                <div>
-                    <p class="section-label">MEET YOUR FAVORITE ARTISTS</p>
-                    <h2>Featured Artists</h2>
-                </div>
-
-                <p>Explore the artists behind the music.</p>
-            </div>
+    <section id="featured">
+      <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Featured Headliners</h2>
+      <p style="color: var(--text-muted);">Step into each artist's tour world for custom setlists, dress codes, and VIP tiers.</p>
 
             <div class="artist-grid">
                 <article class="artist-card">
-                    <img src="https://cdn-images.dzcdn.net/images/artist/0eca5dd5f8ac336e55bf390da9ce13d0/1900x1900-000000-80-0-0.jpg" alt="Laufey" class="middleImage imgborder">
-
                 <div class="artist-info">
-                    <p class="artist-category">JAZZ POP</p>
+                  <span class="genre-tag">Jazz & Pop</span>
                     <h4>Laufey</h4>
-                    
+                    <div class="tour-name">Unforgettable Nights Tour</div>
                     <p>
-                        Discover her music journey, popular albums and concert information.
+                        Smooth melodies, powerful bass, and golden-hour vibes come together for an unforgettable live experience.
                     </p>
-                    <a href="laufey.html" class="artist-link">
-                        Explore Artist &rarr;
-                    </a>
+                    <a href="laufey.html" class="btn-concert" style="text-align: center;">Enter Laufeys' Stage</a>
                 </div>
                 </article>
 
-                <article class="artist-card">
-                    <img src="images/justinb.jpg" alt="Justin Bieber Performing">
+        <!-- Tems Card -->
+        <article class="artist-card">
+          <div>
+            <span class="genre-tag">Alté & R&B Soul</span>
+            <h3>Tems</h3>
+            <div class="tour-name">Born in the Wild World Tour</div>
+            <p>Hypnotic vocals, deep basslines, and warm sunset energy live under the arena lights.</p>
+          </div>
+          <a href="tems.html" class="btn-concert" style="text-align: center;">Enter Tems' Stage</a>
+        </article>
 
-                    <div class="artist-info">
-                        <p class="artist-category">POP MUSIC</p>
-                        <h4>Justin Bieber</h4>
+        <!-- Justin Bieber Card -->
+        <article class="artist-card">
+          <div>
+            <span class="genre-tag">Stadium Pop & R&B</span>
+            <h3>Justin Bieber</h3>
+            <div class="tour-name">The Arena Lights Experience</div>
+            <p>High-octane choreography, pyrotechnics, and chart-topping anthems from floor to rafters.</p>
+          </div>
+          <a href="justinb.html" class="btn-concert" style="text-align: center;">Enter Justin's Stage</a>
+        </article>
+      </div>
+    </section>
 
-                        <p>
-                            Discover his popular songs, career and concert information.
-                        </p>
-                        <a href="justinb.html" class="artist-link">
-                            Explore Artist &rarr;
-                        </a>
-                    </div>
-                </article>
+    <section class="newsletter-box">
+      <h2>Unlock Presale Codes First</h2>
+      <p style="color: var(--text-muted);">Get 24-hour early access to pit tickets and secret acoustic pop-up shows.</p>
+      <form id="newsletter-form" class="newsletter-form">
+        <input type="email" id="newsletter-email" placeholder="Enter your email address..." required />
+        <button type="submit" class="btn-concert">Join VIP List</button>
+      </form>
+      <div id="newsletter-feedback" class="feedback-msg"></div>
+    </section>
+  </main>
 
-                <article class="artist-card">
-                    <img src="images/tems.jpg" alt="Tems performing on stage">
+  <footer>
+    <p>&copy; 2026 Concert-Central Live Entertainment. All rights reserved.</p>
+  </footer>
 
-                    <div class="artist-info">
-                        <p class="artist-category">R&B</p>
-                        <h4>Tems</h4>
-
-                        <p>
-                           Explore her music, career highlights and concert information.
-                        </p>
-                        <a href="tems.html" class="artist-link">
-                            Explore Artist &rarr;
-                        </a>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <section class="concert-banner">
-            <div>
-                <p class="section-label">THE MUSIC DOESN'T STOP</p>
-                <h2>Your Next Concert Experience Awaits.</h2>
-                <p>
-                    Find concert information, explore venues and discover
-                    ticket details for your favourite artists.
-                </p>
-
-                <a href="concerts.html" class="btn btn-primary">
-                    View Concert Schedule
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="footer">
-        <a href="index.html" class="logo">
-            CONCERT<span>CENTRAL</span>
-        </a>
-
-        <p>
-            Discover the artists. Explore the music.
-            Experience the moment.
-        </p>
-
-        <div class="footer-links">
-            <a href="index.html">Home</a>
-            <a href="concerts.html">Concerts</a>
-            <a href="contact.html">Contact Us</a>
-        </div>
-
-        <p class="copyright">
-            &copy; 2026 Concert Central. All Rights Reserved.
-        </p>
-    </footer>
-
+  <script src="js/newsletter.js"></script>
 </body>
 </html>

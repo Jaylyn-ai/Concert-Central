@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIP & Support | Concert-Central</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="logo">CONCERT-CENTRAL</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="concerts.html">All Shows</a></li>
+      <li><a href="contact.html" class="active">VIP & Support</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div style="max-width: 650px; margin: 0 auto;">
+      <h1 style="margin-bottom: 0.5rem;">Box Office & VIP Concierge</h1>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">Need accessible seating, group suite bookings, or ticket transfer help? Send us a note.</p>
+
+      <form id="inquiry-form" class="panel">
+        <div class="form-group">
+          <label for="inquiry-name">Your Name</label>
+          <input type="text" id="inquiry-name" required />
+        </div>
+        <div class="form-group">
+          <label for="inquiry-email">Email Address</label>
+          <input type="email" id="inquiry-email" required />
+        </div>
+        <div class="form-group">
+          <label for="inquiry-topic">Inquiry Type</label>
+          <select id="inquiry-topic">
+            <option value="vip">VIP Suite & Group Packages</option>
+            <option value="access">Accessibility & Mobility Seating</option>
+            <option value="order">Existing Ticket Order</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="inquiry-message">Message</label>
+          <textarea id="inquiry-message" rows="4" placeholder="Tell us which show you're attending..." required></textarea>
+        </div>
+        <button type="submit" class="btn-concert" style="width: 100%;">Send to Box Office</button>
+        <div id="inquiry-feedback" class="feedback-msg"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Concert-Central Live Entertainment.</p>
+  </footer>
+
+  <script src="js/inquiry.js"></script>
+</body>
+</html>

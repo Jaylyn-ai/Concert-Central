@@ -318,182 +318,59 @@
         }
 
     </style>
+    <style>
+        .imgborder{
+            border: 10px solid rgb(12, 16, 129);
+        }
+        .container{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+      .top-right-btn{
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            color:rgb(68, 5, 68);
+        }
+
+        .Bigheading{
+            color: white;
+            font-size: 80px;
+            text-align: center;
+            border: 2px solid rgb(68, 5, 68);
+        }
+        .middleImage{
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            width: 30%;
+            height: auto;
+        }
+        .middletext{
+            text-align: center;
+            color: white;
+            font-size: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            border: 2px solid rgb(68, 5, 68);
+        }
+        .nexttoimagetext{
+            text-align: right;
+            color: rgb(68, 5, 68);
+            font-size: 30px;
+            font-family: 'Courier New', Courier, monospace;
+            border: 2px solid rgb(68, 5, 68);
+        }
+    
+
+
+    </style>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <header class="header">
-        <a href="index.html" class="logo">CONCERT<span>CENTRAL</span></a>
-        <nav class="navbar" aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="laufey.html" class="active">Laufey</a>
-            <a href="justinb.html">Justin Bieber</a>
-            <a href="tems.html">Tems</a>
-            <a href="concerts.html">Concerts</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </header>
-
-    <main class="laufey-page">
-        <section class="laufey-hero">
-            <div>
-                <p class="section-label">A MATTER OF TIME TOUR</p>
-                <h1>A Matter<br>of Time Tour</h1>
-                <p>
-                    Celebrate Laufey's A Matter of Time era live. The tour is inspired by
-                    her 2025 album, bringing its orchestral pop, jazz influences
-                    and intimate storytelling to the concert stage.
-                </p>
-                <p>
-                    Explore tour ticket options, learn about the album behind the tour
-                    and register your interest in a performance.
-                </p>
-                <a href="#tickets" class="btn btn-primary">Explore Tour Tickets</a>
-            </div>
-
-            <!-- Put your downloaded artist photo in the images folder using this filename. -->
-            <img src="https://variety.com/wp-content/uploads/2024/08/20240807_HB24_Laufey_LAPhil_TN_64-e1723160850846.jpg?w=1000&h=667&crop=1" alt="Laufey performing or posing for an artist photograph">
-        </section>
-
-        <section class="laufey-section">
-            <h2>About the A Matter of Time Tour</h2>
-            <p>
-                The A Matter of Time Tour is centred on Laufey's third studio album,
-                A Matter of Time (2025). The album explores love, uncertainty
-                and the passage of time through her blend of jazz, classical
-                arrangements and modern pop. The live experience highlights
-                the album's rich sound while also celebrating fan-favourite
-                songs from her earlier releases.
-            </p>
-        </section>
-
-        <section class="laufey-section">
-            <h2>What to Expect</h2>
-            <p>
-                The A Matter of Time Tour celebrates the sound and themes of
-                Laufey's album, alongside music from her earlier catalogue.
-                Expect a live performance shaped by sweeping arrangements,
-                jazz-inspired moments and heartfelt songwriting. The exact
-                setlist and production may vary from one show to another.
-            </p>
-        </section>
-
-        <section class="laufey-section">
-            <h2>The Music Behind the Tour</h2>
-            <div class="album-grid">
-                <article class="album-card">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2jlmncBIj6ZxN1pyxEScKRaFN2uCUsHhV11IbhE5d0g&s=10" alt="Everything I Know About Love album artwork">
-                    <h3>Everything I Know About Love (2022)</h3>
-                    <p>Her 2022 debut album, introducing listeners to her romantic jazz-pop sound.</p>
-                </article>
-
-                <article class="album-card">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSBuJl58lMsEiuvHypZgpq6NTswvIoEKMRezlJf4-jbw&s=10``" alt="Bewitched album artwork">
-                    <h3>Bewitched (2023)</h3>
-                    <p>The 2023 album that expanded her orchestral jazz-pop style and storytelling.</p>
-                </article>
-
-                <article class="album-card">
-                    <img src="https://upload.wikimedia.org/wikipedia/en/2/2b/Laufey_-_A_Matter_of_Time.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled" alt="A Matter Of Time album artwork">
-                    <h3>A Matter Of Time (2025)</h3>
-                    <p>The 2025 album at the centre of the A Matter of Time Tour, exploring love, change and uncertainty.</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="laufey-section" id="tickets">
-            <h2>A Matter of Time Tour Ticket Information</h2>
-            <p>
-                Compare the example ticket categories below for a possible tour
-                date. Ticket types, prices, seating and availability vary by
-                venue and event. Check the concert schedule for confirmed listings.
-            </p>
-
-            <table class="ticket-table">
-                <thead>
-                    <tr>
-                        <th>Ticket Type</th>
-                        <th>What It May Include</th>
-                        <th>Price / Availability</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>General Admission</td>
-                        <td>Entry to the A Matter of Time Tour performance</td>
-                        <td>Check event listing</td>
-                    </tr>
-                    <tr>
-                        <td>Reserved Seating</td>
-                        <td>An assigned seat for the tour performance</td>
-                        <td>Check event listing</td>
-                    </tr>
-                    <tr>
-                        <td>VIP Package</td>
-                        <td>Extra experiences or merchandise, if offered by the event</td>
-                        <td>Check event listing</td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <p>
-                <a href="concerts.html">View all concerts and ticket details</a>
-            </p>
-        </section>
-
-        <section class="laufey-section">
-            <h2>Register Your Interest in the Tour</h2>
-            <p>
-                Tell Concert Central what kind of A Matter of Time Tour tickets
-                you are interested in. This class project form does not process
-                payments or reserve real tickets.
-            </p>
-
-            <form class="ticket-form" action="contact.html" method="get">
-                <label for="buyer-name">Full Name</label>
-                <input type="text" id="buyer-name" name="name" placeholder="Enter your name" required>
-
-                <label for="buyer-email">Email Address</label>
-                <input type="email" id="buyer-email" name="email" placeholder="name@example.com" required>
-
-                <label for="ticket-type">Preferred Ticket Type</label>
-                <select id="ticket-type" name="ticketType" required>
-                    <option value="">Choose a tour ticket type</option>
-                    <option value="general">General Admission</option>
-                    <option value="reserved">Reserved Seating</option>
-                    <option value="vip">VIP Package</option>
-                </select>
-
-                <label for="ticket-quantity">Number of Tickets</label>
-                <input type="number" id="ticket-quantity" name="quantity" min="1" max="10" value="1" required>
-
-                <label for="comments">Additional Requests</label>
-                <textarea id="comments" name="comments" rows="4" placeholder="Tell us your preferred tour city, seating preferences or questions"></textarea>
-
-                <button type="submit">Submit Tour Interest</button>
-            </form>
-        </section>
-
-        <section class="laufey-section">
-            <h2>Explore More on Concert Central</h2>
-            <div class="page-links">
-                <a href="index.html">Home</a>
-                <a href="justinb.html">Justin Bieber</a>
-                <a href="tems.html">Tems</a>
-                <a href="concerts.html">Concert Schedule</a>
-                <a href="contact.html">Contact Us</a>
-            </div>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <a href="index.html" class="logo">CONCERT<span>CENTRAL</span></a>
-        <p>Discover the artists. Explore the music. Experience the moment.</p>
-        <div class="footer-links">
-            <a href="index.html">Home</a>
-            <a href="concerts.html">Concerts</a>
-            <a href="contact.html">Contact Us</a>
-        </div>
-        <p class="copyright">&copy; 2026 Concert Central. All Rights Reserved.</p>
-    </footer>
-</body>
-</html>
