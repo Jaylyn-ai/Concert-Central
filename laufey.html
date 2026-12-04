@@ -17,12 +17,9 @@
             color:rgb(68, 5, 68);
         }
 
-        body{
-            background-color: rgb(103, 111, 225);
-        }
         .Bigheading{
-            color: rgb(68, 5, 68);
-            font-size: 120px;
+            color: white;
+            font-size: 80px;
             text-align: center;
             border: 2px solid rgb(68, 5, 68);
         }
@@ -35,8 +32,8 @@
         }
         .middletext{
             text-align: center;
-            color: rgb(68, 5, 68);
-            font-size: 30px;
+            color: white;
+            font-size: 20px;
             font-family: 'Courier New', Courier, monospace;
             border: 2px solid rgb(68, 5, 68);
         }
@@ -47,23 +44,105 @@
             font-family: 'Courier New', Courier, monospace;
             border: 2px solid rgb(68, 5, 68);
         }
+    
+
+
     </style>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+     <nav>
+    <a href="index.html" class="logo">CONCERT-CENTRAL</a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="concerts.html">All Shows</a></li>
+      <li><a href="contact.html">VIP & Support</a></li>
+      <li><a href="checkout.html">Checkout</a></li>
+    </ul>
+  </nav>
+
     
         <button class="top-right-btn" onclick="window.location.href='index.html'">Home</button>
-        
+        <section class="artist-header">
         <h1 class="Bigheading"> Laufey </h1>
         <p class="middletext"> The icelandic singer and songwriter thats
             <br> taken the music industry by storm </p>
+            <div class="countdown-box">
+        <span>Stage Time Countdown</span>
+        <strong id="show-countdown" data-date="2026-12-15">Loading...</strong>
+      </div>
+        </section>
             <div class="container">
        <img src="https://i.scdn.co/image/ab677762000056b87011eab28c084b4127ef661b" alt="Laufey" class="middleImage imgborder">
        <img src="https://cdn-images.dzcdn.net/images/artist/0eca5dd5f8ac336e55bf390da9ce13d0/1900x1900-000000-80-0-0.jpg" alt="Laufey" class="middleImage imgborder">
        <img src="https://hips.hearstapps.com/hmg-prod/images/laufey-album-artwork-pc-gemma-warren-2-64fe89394a5eb.png?resize=980:*" alt="Laufey" class="middleImage imgborder">
             </div>
+
+
+    <div class="detail-grid">
+      <div class="panel">
+        <h2>Anticipated Setlist & Vibe</h2>
+        <ul class="setlist">
+          <li><span>01. From The Start</span> <span style="color: var(--accent-gold);">Opener</span></li>
+          <li><span>02. Falling Behind</span> <span style="color: var(--text-muted);">Highlife Groove</span></li>
+          <li><span>03. Let You Break My Hearth Again</span> <span style="color: var(--text-muted);">Crowd Singalong</span></li>
+          <li><span>04. Promise</span> <span style="color: var(--text-muted);">Live Horns</span></li>
+          <li><span>05. Valentine</span> <span style="color: var(--accent-gold);">Encore</span></li>
+        </ul>
+        <p style="color: var(--text-muted); font-size: 0.9rem;">
+          <strong>Stage Note:</strong> Features an extended live percussion solo.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>Select Ticket Tier</h2>
+        <div class="tier-list">
+          <div class="tier-card selected" data-tier="General Admission Floor" data-price="95">
+            <div>
+              <strong>General Admission Floor</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Standing room main floor</p>
+            </div>
+            <span class="tier-price">$85</span>
+          </div>
+          <div class="tier-card" data-tier="Mezzanine VIP" data-price="165">
+            <div>
+              <strong>Mezzanine VIP</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Private bar access + elevated view</p>
+            </div>
+            <span class="tier-price">$175</span>
+          </div>
+          <div class="tier-card" data-tier="Wildfire Front Pit" data-price="260">
+            <div>
+              <strong>Wildfire Front Pit</strong>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Early entry + exclusive tour merch pack</p>
+            </div>
+            <span class="tier-price">$240</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="ticket-qty">Quantity</label>
+          <input type="number" id="ticket-qty" value="1" min="1" max="8" />
+        </div>
+
+        <div class="summary-row"><span>Service & Venue Fee ($13.50/ea)</span><span id="fee-display">$13.50</span></div>
+        <div class="summary-total"><span>Total</span><span id="total-price">$98.50</span></div>
+
+        <button id="proceed-checkout" data-artist-name="Tems" class="btn-concert" style="width: 100%; margin-top: 1.5rem;">
+          Proceed To Checkout
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Concert-Central Live Entertainment.</p>
+  </footer>
+
+  <script src="js/tickets.js"></script>
 </body>
 </html>
