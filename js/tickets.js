@@ -41,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 3. Interactive Tier Selection & Total Calculation
+
   const tierCards = document.querySelectorAll('.tier-card');
   const qtyInput = document.getElementById('ticket-qty');
   const feeDisplay = document.getElementById('fee-display');
@@ -51,56 +52,135 @@ document.addEventListener('DOMContentLoaded', () => {
   let selectedPrice = parseFloat(tierCards[0]?.dataset.price || 85);
 
   function calculateTotal() {
+
     if (!qtyInput || !totalDisplay) return;
-    const qty = Math.max(1, Math.min(8, parseInt(qtyInput.value) || 1));
+
+    let qty = parseInt(qtyInput.value);
+
+    if (isNaN(qty) || qty < 1) {
+      qty = 1;
+    }
+
+    if (qty > 8) {
+      qty = 8;
+    }
+
+    qtyInput.value = qty;
+
     const fees = 12.50 * qty;
     const total = (selectedPrice * qty) + fees;
 
-    if (feeDisplay) feeDisplay.textContent = `$${fees.toFixed(2)}`;
+    if (feeDisplay) {
+      feeDisplay.textContent = `$${fees.toFixed(2)}`;
+    }
+
     totalDisplay.textContent = `$${total.toFixed(2)}`;
   }
 
-  tierCards.forEach(card => {
-    card.addEventListener('click', () => {
-      tierCards.forEach(c => c.classList.remove('selected'));
-      card.classList.add('selected');
-      selectedTier = card.dataset.tier;
-      selectedPrice = parseFloat(card.dataset.price);
-      calculateTotal();
-    });
-  });
-
+  // Update price when quantity changes
   if (qtyInput) {
     qtyInput.addEventListener('input', calculateTotal);
   }
 
-  if (checkoutBtn) {
-    checkoutBtn.addEventListener('click', () => {
-      const artist = checkoutBtn.dataset.artistName;
-      const qty = Math.max(1, parseInt(qtyInput.value) || 1);
-      const total = ((selectedPrice + 12.50) * qty).toFixed(2);
-      const params = new URLSearchParams({ artist, tier: selectedTier, qty, total });
-      window.location.href = `checkout.html?${params.toString()}`;
+  // Change ticket tier
+  tierCards.forEach(card => {
+
+    card.addEventListener('click', () => {
+
+      tierCards.forEach(c => c.classList.remove('selected'));
+
+      card.classList.add('selected');
+
+      selectedTier = card.dataset.tier;
+      selectedPrice = parseFloat(card.dataset.price);
+
+      calculateTotal();
+
     });
+
+  });
+
+  // Calculate the starting price
+  calculateTotal();
+
+  // Lock in tickets button
+  if (checkoutBtn) {
+
+    checkoutBtn.addEventListener('click', () => {
+
+      const artist = checkoutBtn.dataset.artistName;
+      const qty = parseInt(qtyInput.value);
+
+      calculateTotal();
+
+      const total = ((selectedPrice + 12.50) * qty).toFixed(2);
+
+      const params = new URLSearchParams({
+        artist: artist,
+        tier: selectedTier,
+        qty: qty,
+        total: total
+      });
+
+      window.location.href = `checkout.html?${params.toString()}`;
+
+    });
+
   }
+
 
   // 4. Populate & Handle checkout.html
+
   const summaryArtist = document.getElementById('summary-artist');
+
   if (summaryArtist) {
+
     const params = new URLSearchParams(window.location.search);
+
     summaryArtist.textContent = params.get('artist') || 'Featured Headliner';
-    document.getElementById('summary-tier').textContent = params.get('tier') || 'General Admission';
-    document.getElementById('summary-qty').textContent = params.get('qty') || '1';
-    document.getElementById('summary-total').textContent = `$${params.get('total') || '97.50'}`;
+
+    document.getElementById('summary-tier').textContent =
+      params.get('tier') || 'General Admission';
+
+    document.getElementById('summary-qty').textContent =
+      params.get('qty') || '1';
+
+    document.getElementById('summary-total').textContent =
+      `$${params.get('total') || '97.50'}`;
 
     const checkoutForm = document.getElementById('checkout-form');
+
     checkoutForm?.addEventListener('submit', (e) => {
+
       e.preventDefault();
-      const name = document.getElementById('full-name').value;
-      const email = document.getElementById('attendee-email').value;
+
+      const name = document.getElementById('full-name').value.trim();
+      const email = document.getElementById('attendee-email').value.trim();
       const feedback = document.getElementById('checkout-feedback');
-      feedback.textContent = `Confirmed! Mobile QR passes for ${summaryArtist.textContent} have been sent to ${email} for ${name}.`;
+
+      if (name === "") {
+        feedback.textContent = "Please enter your full name.";
+        return;
+      }
+
+      if (email === "") {
+        feedback.textContent = "Please enter your email.";
+        return;
+      }
+
+      if (!email.includes("@") || !email.includes(".")) {
+        feedback.textContent = "Please enter a valid email.";
+        return;
+      }
+
+      feedback.textContent =
+        `Confirmed! Mobile QR passes for ${summaryArtist.textContent} have been sent to ${email} for ${name}.`;
+
       checkoutForm.reset();
+
     });
+
   }
+
 });
+ 

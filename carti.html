@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playboi Carti — Antagonist Tour | Concert-Central</title>
+    <style>
+      :root {
+        --background: #090909;
+        --card: #151313;
+        --red: #e50914;
+        --pink: #ff5264;
+        --text: #f5f2f2;
+        --muted: #b7adaf;
+        --border: #3c282b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(circle at 15% 10%, #3a0b10 0, transparent 35%),
+          var(--background);
+        color: var(--text);
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 7%;
+        background: #090909ed;
+        border-bottom: 1px solid var(--border);
+      }
+      .logo {
+        color: white;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-decoration: none;
+      }
+      .logo span,
+      .highlight {
+        color: var(--pink);
+      }
+      nav a {
+        color: var(--muted);
+        text-decoration: none;
+      }
+      nav ul {
+        display: flex;
+        gap: 24px;
+        list-style: none;
+        margin: 0;
+      }
+      nav ul a:hover {
+        color: white;
+      }
+
+      main {
+        width: min(1100px, 88%);
+        margin: 38px auto;
+      }
+      .hero {
+        min-height: 330px;
+        display: flex;
+        align-items: center;
+        padding: 45px;
+        border: 1px solid #592027;
+        border-radius: 18px;
+        background: linear-gradient(115deg, #25090d, #111 72%);
+        box-shadow: 0 18px 50px #0008;
+      }
+      .hero-content {
+        max-width: 700px;
+      }
+      .tag {
+        display: inline-block;
+        padding: 5px 11px;
+        color: var(--pink);
+        border: 1px solid #79313a;
+        border-radius: 5px;
+        font-size: 0.78rem;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 14px 0;
+        font-size: clamp(3rem, 8vw, 5.5rem);
+        line-height: 1;
+        text-transform: uppercase;
+      }
+      .hero p {
+        max-width: 610px;
+        color: #d1c6c8;
+      }
+      .event-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        margin-top: 22px;
+      }
+      .event-info strong {
+        color: var(--pink);
+      }
+      
+     .countdown-box {
+     display: inline-block;
+     margin-top: 22px;
+     padding: 18px 25px;
+     background: rgba(0, 0, 0, 0.65);
+     border: 1px solid var(--pink);
+     border-radius: 14px;
+     text-align: center;
+     box-shadow: 0 0 18px rgba(255, 82, 100, 0.15);
+      }
+
+    .countdown-box span { 
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      }
+
+     .countdown-box strong {
+      display: block;
+      color: var(--pink);
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 0 12px rgba(255, 82, 100, 0.4);
+      }
+
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        margin-top: 22px;
+      }
+      .panel {
+        padding: 25px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+      }
+      h2 {
+        margin: 0 0 15px;
+        font-size: 1.35rem;
+      }
+      .setlist {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .setlist li {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px 5px;
+        border-bottom: 1px solid #ffffff16;
+      }
+      .setlist li:last-child {
+        border-bottom: 0;
+      }
+      .song-note,
+      .ticket p {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .song-note {
+        margin-top: 12px;
+      }
+
+      .ticket-list {
+        display: grid;
+        gap: 11px;
+        margin-bottom: 20px;
+      }
+      .ticket {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        padding: 14px;
+        color: var(--text);
+        text-align: left;
+        background: #ffffff08;
+        border: 1px solid #49383a;
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      .ticket:hover,
+      .ticket.selected {
+        background: #e5091418;
+        border-color: var(--red);
+      }
+      .ticket p {
+        margin: 3px 0 0;
+      }
+      .price {
+        color: var(--pink);
+        font-size: 1.1rem;
+        font-weight: bold;
+        white-space: nowrap;
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+      }
+      input {
+        width: 100%;
+        padding: 11px;
+        color: white;
+        background: #090909;
+        border: 1px solid #49383a;
+        border-radius: 7px;
+        font-size: 1rem;
+      }
+      .total-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        color: var(--muted);
+      }
+      .total-row.final {
+        margin-top: 5px;
+        padding-top: 15px;
+        color: white;
+        border-top: 1px solid var(--border);
+        font-size: 1.2rem;
+        font-weight: bold;
+      }
+      .buy-button {
+        width: 100%;
+        padding: 13px;
+        color: white;
+        background: var(--red);
+        border: 0;
+        border-radius: 25px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .buy-button:hover {
+        background: #ff2632;
+      }
+      footer {
+        margin-top: 40px;
+        padding: 22px;
+        color: #8e8587;
+        text-align: center;
+        border-top: 1px solid var(--border);
+      }
+
+      @media (max-width: 750px) {
+        nav {
+          align-items: flex-start;
+          gap: 12px;
+          flex-direction: column;
+        }
+        nav ul {
+          gap: 16px;
+          padding: 0;
+        }
+        main {
+          width: 92%;
+          margin-top: 22px;
+        }
+        .hero {
+          min-height: 0;
+          padding: 30px 24px;
+        }
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="logo">CONCERT-CENTRAL</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="concerts.html">All Shows</a></li>
+      <li><a href="contact.html">VIP & Support</a></li>
+      <li><a href="checkout.html">Checkout</a></li>
+    </ul>
+  </nav>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-content">
+          <span class="tag">Live • Rage • After Hours</span>
+          <h1>Playboi <span class="highlight">Carti</span></h1>
+          <p>
+            A high-energy night with heavy bass, red lights, and the crowd
+            moving as one.
+          </p>
+          <div class="event-info">
+            <span><strong>TOUR</strong> &nbsp;Narcissist</span>
+            <span><strong>DATE</strong> &nbsp;Mar 12, 2027</span>
+            <span><strong>DOORS</strong> &nbsp;07:30 PM</span>
+          </div>
+          <div class="countdown-box">
+        <span>Stage Time Countdown</span>
+        <strong id="show-countdown" data-date="2027-03-12T21:00:00">Loading...</strong>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel" id="show-info">
+          <h2>Sample Setlist &amp; <span class="highlight">Show Vibe</span></h2>
+          <ul class="setlist">
+            <li><span>FE!N</span><span class="highlight">Hype opener</span></li>
+            <li><span>Stop Breathing</span><span>Rage mode</span></li>
+            <li><span>Sky</span><span>Singalong</span></li>
+            <li><span>Magnolia</span><span>Fan favorite</span></li>
+            <li><span>Long Time</span><span>Finale</span></li>
+          </ul>
+          <p class="song-note">
+            This is a sample setlist for the page. The real performance may be
+            different.
+          </p>
+        </section>
+
+        <section class="panel" id="tickets">
+          <h2>Choose Your <span class="highlight">Tickets</span></h2>
+          <div class="ticket-list">
+            <button
+              class="ticket selected"
+              data-name="General Admission Floor"
+              data-price="95"
+            >
+              <span
+                ><b>General Admission Floor</b>
+                <p>Standing room on the main floor</p></span
+              ><span class="price">$95</span>
+            </button>
+            <button class="ticket" data-name="Mezzanine VIP" data-price="165">
+              <span
+                ><b>Mezzanine VIP</b>
+                <p>Elevated view and private bar</p></span
+              ><span class="price">$165</span>
+            </button>
+            <button class="ticket" data-name="Pit Access" data-price="260">
+              <span
+                ><b>Pit Access</b>
+                <p>Early entry near the stage</p></span
+              ><span class="price">$260</span>
+            </button>
+          </div>
+
+          <label for="quantity">Quantity (1–8)</label>
+          <input id="quantity" type="number" value="1" min="1" max="8" />
+          <div class="total-row">
+            <span>Service fee ($12.50 each)</span><span id="fee">$12.50</span>
+          </div>
+          <div class="total-row final">
+            <span>Total</span><span id="total">$107.50</span>
+          </div>
+          <button class="buy-button" id="buy" onclick="goToCheckout">
+            Continue
+          </button>
+        </section>
+      </div>
+    </main>
+
+    <footer>© 2026 Concert-Central Live Entertainment</footer>
+
+    <script>
+      // Select a ticket and calculate the price.
+      const tickets = document.querySelectorAll(".ticket");
+      const quantityInput = document.getElementById("quantity");
+      let selectedTicket = document.querySelector(".ticket.selected");
+      quantityInput.addEventListener("input", updateTotal);
+
+      function updateTotal() {
+        let quantity = Number(quantityInput.value);
+        quantity = Math.max(1, Math.min(8, quantity));
+        quantityInput.value = quantity;
+
+        const fee = quantity * 12.5;
+        const total = (Number(selectedTicket.dataset.price) + 12.5) * quantity;
+        document.getElementById("fee").textContent = "$" + fee.toFixed(2);
+        document.getElementById("total").textContent = "$" + total.toFixed(2);
+      }
+      quantityInput.addEventListener("input", updateTotal);
+
+      tickets.forEach(function (ticket) {
+        ticket.addEventListener("click", function () {
+          tickets.forEach(function (item) {
+            item.classList.remove("selected");
+          });
+          ticket.classList.add("selected");
+          selectedTicket = ticket;
+          updateTotal();
+        });
+      });
+
+      document.getElementById("buy").addEventListener("click", function () {
+        // Get the active ticket button's data-name
+        let activeTicket = document.querySelector(".ticket.active");
+        let tierName = activeTicket
+          ? activeTicket.dataset.name
+          : "General Admission Floor";
+
+        // Grab quantity and total directly from your HTML IDs
+        let qty = document.getElementById("quantity").value;
+        let total = document.getElementById("total").innerText;
+
+        // Save to localStorage
+        localStorage.setItem("artist", "Playboi Carti");
+        localStorage.setItem("tier", tierName);
+        localStorage.setItem("qty", qty);
+        localStorage.setItem("total", total);
+
+        // Go to checkout.html
+        window.location.href = "checkout.html";
+      });
+
+      function goToCheckout() {
+        // Replace '.tier-card.selected' with the actual class name of your selected card
+        let selectedCard = document.querySelector(".tier-card.selected");
+        let tier = selectedCard
+          ? selectedCard.querySelector("h3").innerText
+          : "General Admission Floor";
+
+        let qty = document.getElementById("quantity").value;
+        let total = document.getElementById("total-price").innerText;
+
+        localStorage.setItem("artist", "Playboi Carti");
+        localStorage.setItem("tier", tier);
+        localStorage.setItem("qty", qty);
+        localStorage.setItem("total", total);
+
+        window.location.href = "checkout.html";
+      }
+    </script>
+
+    <script src="js/tickets.js"></script>
+  </body>
+</html>
