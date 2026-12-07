@@ -365,7 +365,7 @@
           <div class="total-row final">
             <span>Total</span><span id="total">$107.50</span>
           </div>
-          <button class="buy-button" id="buy" onclick="goToCheckout">
+          <button class="buy-button" id="buy">
             Continue
           </button>
         </section>
@@ -403,45 +403,27 @@
           updateTotal();
         });
       });
-
       document.getElementById("buy").addEventListener("click", function () {
-        // Get the active ticket button's data-name
-        let activeTicket = document.querySelector(".ticket.active");
-        let tierName = activeTicket
-          ? activeTicket.dataset.name
-          : "General Admission Floor";
 
-        // Grab quantity and total directly from your HTML IDs
-        let qty = document.getElementById("quantity").value;
-        let total = document.getElementById("total").innerText;
+  let activeTicket = document.querySelector(".ticket.selected");
 
-        // Save to localStorage
-        localStorage.setItem("artist", "Playboi Carti");
-        localStorage.setItem("tier", tierName);
-        localStorage.setItem("qty", qty);
-        localStorage.setItem("total", total);
+  let tierName = activeTicket
+    ? activeTicket.dataset.name
+    : "General Admission Floor";
 
-        // Go to checkout.html
-        window.location.href = "checkout.html";
-      });
+  let qty = Number(document.getElementById("quantity").value);
+  let total = document.getElementById("total").innerText;
 
-      function goToCheckout() {
-        // Replace '.tier-card.selected' with the actual class name of your selected card
-        let selectedCard = document.querySelector(".tier-card.selected");
-        let tier = selectedCard
-          ? selectedCard.querySelector("h3").innerText
-          : "General Admission Floor";
+  const params = new URLSearchParams({
+    artist: "Playboi Carti",
+    tier: tierName,
+    qty: qty,
+    total: total.replace("$", "")
+  });
 
-        let qty = document.getElementById("quantity").value;
-        let total = document.getElementById("total-price").innerText;
+  window.location.href = `checkout.html?${params.toString()}`;
 
-        localStorage.setItem("artist", "Playboi Carti");
-        localStorage.setItem("tier", tier);
-        localStorage.setItem("qty", qty);
-        localStorage.setItem("total", total);
-
-        window.location.href = "checkout.html";
-      }
+});
     </script>
 
     <script src="js/tickets.js"></script>
