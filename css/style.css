@@ -78,7 +78,8 @@ nav {
   list-style: none;
 }
 
-.nav-links a {
+.nav-links a,
+.navbar a {
   color: var(--text-muted);
   text-decoration: none;
   font-weight: 600;
@@ -87,7 +88,9 @@ nav {
 }
 
 .nav-links a:hover,
-.nav-links a.active {
+.nav-links a.active,
+.navbar a:hover,
+.navbar a.active {
   color: var(--text-main);
 }
 
