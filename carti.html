@@ -106,14 +106,35 @@
       .event-info strong {
         color: var(--pink);
       }
-      .countdown {
-        margin-top: 25px;
-        color: var(--muted);
+      
+     .countdown-box {
+     display: inline-block;
+     margin-top: 22px;
+     padding: 18px 25px;
+     background: rgba(0, 0, 0, 0.65);
+     border: 1px solid var(--pink);
+     border-radius: 14px;
+     text-align: center;
+     box-shadow: 0 0 18px rgba(255, 82, 100, 0.15);
       }
-      .countdown strong {
-        display: block;
-        color: var(--pink);
-        font-size: 1.2rem;
+
+    .countdown-box span { 
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      }
+
+     .countdown-box strong {
+      display: block;
+      color: var(--pink);
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      text-shadow: 0 0 12px rgba(255, 82, 100, 0.4);
       }
 
       .content-grid {
@@ -284,12 +305,12 @@
           </p>
           <div class="event-info">
             <span><strong>TOUR</strong> &nbsp;Narcissist</span>
-            <span><strong>DATE</strong> &nbsp;Soon</span>
-            <span><strong>DOORS</strong> &nbsp;00:00</span>
+            <span><strong>DATE</strong> &nbsp;Mar 12, 2027</span>
+            <span><strong>DOORS</strong> &nbsp;07:30 PM</span>
           </div>
-          <div class="countdown">
-            Show starts in <strong id="countdown">Loading...</strong>
-          </div>
+          <div class="countdown-box">
+        <span>Stage Time Countdown</span>
+        <strong id="show-countdown" data-date="2027-03-12T21:00:00">Loading...</strong>
         </div>
       </section>
 
@@ -422,5 +443,7 @@
         window.location.href = "checkout.html";
       }
     </script>
+
+    <script src="js/tickets.js"></script>
   </body>
 </html>
