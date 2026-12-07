@@ -1,736 +1,346 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laufey: A Matter of Time Tour | Concert Central</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Laufey | A Matter of Time Tour - Concert Central</title>
+
+    <link rel="stylesheet" href="css/style.css" />
 
     <style>
-
-        body {
-            background: linear-gradient(to bottom, #f3eaf5, #b473d5);
-        }
-        .laufey-page {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 2rem;
-        }
-
-        .laufey-hero {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            align-items: center;
-            gap: 2rem;
-            padding: 2rem;
-            border-radius: 16px;
-            background: #f3eaf5;
-            color: #302039;
-        }
-
-        .laufey-hero img {
-            width: 100%;
-            max-height: 430px;
-            object-fit: cover;
-            border: 6px solid #6b4b78;
-            border-radius: 14px;
-        }
-
-        .laufey-hero h1 {
-            font-size: clamp(2.5rem, 6vw, 5rem);
-            margin-bottom: 0.5rem;
-        }
-
-        .laufey-section {
-            margin: 3rem 0;
-        }
-
-        .laufey-section h2 {
-            color: #563b66;
-            margin-bottom: 1rem;
-        }
-
-        .album-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.25rem;
-        }
-
-        .album-card {
-            padding: 1rem;
-            border: 1px solid #d8c8df;
-            border-radius: 12px;
-            background: #fff;
-            box-shadow: 0 3px 10px rgba(40, 20, 50, 0.08);
-        }
-
-        .album-card img {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            object-fit: cover;
-            border-radius: 8px;
-        }
-
-        .ticket-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-            background: #fff;
-        }
-
-        .ticket-table th, .ticket-table td {
-            border: 1px solid #b9a7c2;
-            padding: 0.85rem;
-            text-align: left;
-        }
-
-        .ticket-table th {
-            background: #563b66;
-            color: white;
-        }
-
-        .ticket-form {
-            max-width: 650px;
-            padding: 1.5rem;
-            border: 1px solid #cbbbd2;
-            border-radius: 12px;
-            background: #f8f4fa;
-        }
-
-        .ticket-form label {
-            display: block;
-            margin: 0.85rem 0 0.35rem;
-            font-weight: bold;
-        }
-
-        .ticket-form input, .ticket-form select, .ticket-form textarea {
-            box-sizing: border-box;
-            width: 100%;
-            padding: 0.7rem;
-            border: 1px solid #8e7898;
-            border-radius: 6px;
-            font: inherit;
-        }
-
-        .ticket-form button {
-            margin-top: 1rem;
-            padding: 0.8rem 1.2rem;
-            border: 0;
-            border-radius: 6px;
-            background: #563b66;
-            color: white;
-            cursor: pointer;
-        }
-
-        .page-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin: 2rem 0;
-        }
-
-        .page-links a {
-            color: #563b66;
-            font-weight: bold;
-        }
-
-        @media (max-width: 700px) {
-            .laufey-hero, .album-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .laufey-page {
-                padding: 1rem;
-            }
-
-            .ticket-table {
-                font-size: 0.9rem;
-            }
-        }
-
-        /* Softer jazz-inspired typography and spacing */
-        body {
-            font-family: 'DM Sans', sans-serif;
-            color: #35283a;
-            line-height: 1.75;
-            letter-spacing: 0.01em;
-            background: linear-gradient(180deg, #f7f0f6 0%, #eee1ef 52%, #e7d4e9 100%);
-        }
-
-        .laufey-page {
-            max-width: 1160px;
-            padding: 2.5rem 2rem 3.5rem;
-        }
-
-        .laufey-hero {
-            background: linear-gradient(135deg, #fbf7f8 0%, #eee2ef 100%);
-            border: 1px solid rgba(100, 69, 111, 0.16);
-            box-shadow: 0 16px 40px rgba(65, 42, 72, 0.10);
-            padding: clamp(1.5rem, 4vw, 3.25rem);
-        }
-
-        .laufey-hero h1,
-        .laufey-section h2,
-        .album-card h3 {
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            color: #49334f;
-            letter-spacing: 0.015em;
-        }
-
-        .laufey-hero h1 {
-            font-size: clamp(3.4rem, 7vw, 6.2rem);
-            line-height: 0.92;
-            font-weight: 600;
-            margin: 0.35rem 0 1.25rem;
-        }
-
-        .laufey-hero p:not(.section-label) {
-            max-width: 36rem;
-            font-size: 1.06rem;
-            line-height: 1.9;
-            color: #594b5d;
-        }
-
-        .section-label {
-            color: #89678f;
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 0.19em;
-        }
-
-        .laufey-section {
-            margin: 2.5rem 0;
-            padding: clamp(1.4rem, 3vw, 2.25rem);
-            border: 1px solid rgba(100, 69, 111, 0.13);
-            border-radius: 16px;
-            background: rgba(255, 252, 253, 0.78);
-            box-shadow: 0 10px 28px rgba(65, 42, 72, 0.055);
-        }
-
-        .laufey-section h2 {
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            line-height: 1.05;
-            margin: 0 0 1rem;
-        }
-
-        .laufey-section > p {
-            max-width: 70ch;
-            color: #625565;
-            font-size: 1rem;
-            line-height: 1.9;
-        }
-
-        .album-card {
-            border: 1px solid #e2d4e5;
-            background: #fffdfd;
-            box-shadow: 0 8px 22px rgba(57, 36, 65, 0.07);
-            transition: transform 180ms ease, box-shadow 180ms ease;
-        }
-
-        .album-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 14px 28px rgba(57, 36, 65, 0.12);
-        }
-
-        .album-card h3 {
-            font-size: 1.55rem;
-            line-height: 1.15;
-            margin: 0.9rem 0 0.45rem;
-        }
-
-        .album-card p {
-            color: #6a5b6d;
-            line-height: 1.75;
-        }
-
-        .ticket-table {
-            overflow: hidden;
-            border-radius: 10px;
-            box-shadow: 0 6px 18px rgba(57, 36, 65, 0.06);
-        }
-
-        .ticket-table th {
-            font-family: 'DM Sans', sans-serif;
-            letter-spacing: 0.035em;
-        }
-
-        .ticket-table td {
-            color: #5d5060;
-            line-height: 1.6;
-        }
-
-        .ticket-form {
-            border: 1px solid #e0d0e4;
-            background: linear-gradient(145deg, #fffdfd, #f7f0f8);
-            box-shadow: 0 8px 24px rgba(57, 36, 65, 0.06);
-        }
-
-        .ticket-form label {
-            color: #503b57;
-            letter-spacing: 0.015em;
-        }
-
-        .ticket-form input,
-        .ticket-form select,
-        .ticket-form textarea {
-            background: #fff;
-            border-color: #d4c3d9;
-            color: #403346;
-            transition: border-color 160ms ease, box-shadow 160ms ease;
-        }
-
-        .ticket-form input:focus,
-        .ticket-form select:focus,
-        .ticket-form textarea:focus {
-            outline: none;
-            border-color: #89678f;
-            box-shadow: 0 0 0 3px rgba(137, 103, 143, 0.15);
-        }
-
-        .ticket-form button {
-            font: inherit;
-            font-weight: 600;
-            letter-spacing: 0.025em;
-            transition: transform 160ms ease, background 160ms ease;
-        }
-
-        .ticket-form button:hover {
-            background: #76577f;
-            transform: translateY(-2px);
-        }
-
-        .page-links a {
-            text-decoration-thickness: 1px;
-            text-underline-offset: 4px;
-        }
-
-        @media (max-width: 700px) {
-            .laufey-page {
-                padding: 1.25rem 1rem 2.5rem;
-            }
-
-            .laufey-section {
-                margin: 1.5rem 0;
-            }
-        }
-
-
-        /* Single-page ticket checkout */
-        .checkout-layout {
-            display: grid;
-            grid-template-columns: 1.15fr 0.85fr;
-            gap: 1.5rem;
-            align-items: start;
-        }
-        .checkout-panel, .order-summary {
-            padding: 1.35rem;
-            border: 1px solid #e0d0e4;
-            border-radius: 12px;
-            background: #fffdfd;
-            box-shadow: 0 8px 24px rgba(57, 36, 65, 0.06);
-        }
-        .checkout-panel h3, .order-summary h3 {
-            margin: 0 0 1rem;
-            color: #49334f;
-            font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.7rem;
-        }
-        .ticket-options {
-            display: grid;
-            gap: 0.75rem;
-            margin: 1rem 0;
-        }
-        .ticket-option {
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-            align-items: center;
-            padding: 1rem;
-            border: 1px solid #d9c8df;
-            border-radius: 9px;
-            background: #fbf7fb;
-        }
-        .ticket-option:has(input:checked) {
-            border: 2px solid #89678f;
-            background: #f3eaf5;
-        }
-        .ticket-option label {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            margin: 0;
-            cursor: pointer;
-        }
-        .ticket-option strong { color: #563b66; white-space: nowrap; }
-        .checkout-panel input, .checkout-panel select {
-            box-sizing: border-box;
-            width: 100%;
-            padding: 0.72rem;
-            border: 1px solid #d4c3d9;
-            border-radius: 6px;
-            background: #fff;
-            color: #403346;
-            font: inherit;
-        }
-        .checkout-panel input[type="radio"] {
-            width: auto;
-            accent-color: #684b72;
-        }
-        .checkout-panel label {
-            display: block;
-            margin: 0.8rem 0 0.35rem;
-            color: #503b57;
-            font-weight: 600;
-        }
-        .checkout-fields {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 0 0.8rem;
-        }
-        .summary-line {
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-            padding: 0.75rem 0;
-            border-bottom: 1px solid #eadfeb;
-            color: #625565;
-        }
-        .summary-total {
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-            padding-top: 1rem;
-            color: #49334f;
-            font-size: 1.25rem;
-            font-weight: 700;
-        }
-        .checkout-button {
-            width: 100%;
-            margin-top: 1.25rem;
-            padding: 0.9rem 1.2rem;
-            border: 0;
-            border-radius: 7px;
-            background: #563b66;
-            color: white;
-            font: inherit;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 160ms ease, transform 160ms ease;
-        }
-        .checkout-button:hover { background: #76577f; transform: translateY(-2px); }
-        .demo-note {
-            margin-top: 1rem;
-            padding: 0.8rem;
-            border-radius: 8px;
-            background: #f3eaf5;
-            color: #625565;
-            font-size: 0.9rem;
-        }
-        #checkout-confirmation {
-            display: none;
-            margin-top: 1.2rem;
-            padding: 1rem;
-            border: 1px solid #a8c9ad;
-            border-radius: 8px;
-            background: #eff8f0;
-            color: #285b32;
-        }
-        @media (max-width: 760px) {
-            .checkout-layout { grid-template-columns: 1fr; }
-            .checkout-fields { grid-template-columns: 1fr; }
-            .ticket-option { align-items: flex-start; }
-        }
-
+      .laufey-heading {
+        font-family: Georgia, serif;
+      }
     </style>
-</head>
+    <style>
+      body[data-artist="laufey"] {
+        --primary-neon: #a78bfa;
+        --secondary-neon: #d8b4fe;
+        --accent-gold: #f5d98b;
+      }
 
-<body>
-    <header class="header">
-        <a href="index.html" class="logo">CONCERT<span>CENTRAL</span></a>
-        <nav class="navbar" aria-label="Main navigation">
-            <a href="index.html">Home</a>
-            <a href="laufey.html" class="active">Laufey</a>
-            <a href="justinb.html">Justin Bieber</a>
-            <a href="tems.html">Tems</a>
-            <a href="carti.html">Playboi Carti</a>
-            <a href="concerts.html">Concerts</a>
-            <a href="contact.html">Contact</a>
-        </nav>
-    </header>
+      .laufey-heading {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 3rem;
+      }
 
-    <main class="laufey-page">
-        <section class="laufey-hero">
+      .laufey-heading span {
+        color: var(--secondary-neon);
+      }
+
+      .laufey-photo {
+        width: 130px;
+        height: 130px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 3px solid var(--accent-gold);
+        box-shadow: 0 0 25px rgba(216, 180, 254, 0.25);
+      }
+
+      .laufey-profile {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        flex-wrap: wrap;
+      }
+
+      .laufey-description {
+        color: var(--text-muted);
+        max-width: 650px;
+        margin-top: 12px;
+      }
+
+      .album-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .album-card {
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid var(--glass-border);
+        border-radius: 16px;
+        padding: 1rem;
+        transition: 0.3s ease;
+      }
+
+      .album-card:hover {
+        transform: translateY(-7px);
+        border-color: var(--secondary-neon);
+        box-shadow: 0 10px 30px rgba(167, 139, 250, 0.15);
+      }
+
+      .album-card img {
+        width: 100%;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+
+      .album-card h3 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.5rem;
+        color: var(--accent-gold);
+        margin-top: 15px;
+      }
+
+      .album-card p {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+        margin-top: 8px;
+      }
+
+      .section-intro {
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+      }
+
+      .laufey-highlight {
+        color: var(--secondary-neon);
+      }
+
+      @media (max-width: 600px) {
+        .laufey-profile {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .laufey-heading {
+          font-size: 2.3rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body data-artist="laufey">
+    <nav>
+      <a href="index.html" class="logo">CONCERT-CENTRAL</a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+
+        <li><a href="concerts.html">All Shows</a></li>
+
+        <li><a href="contact.html">VIP & Support</a></li>
+
+        <li><a href="checkout.html">Checkout</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="artist-header">
+        <div>
+          <span class="genre-tag"> A Matter of Time World Tour </span>
+
+          <div class="laufey-profile">
+            <img
+              src="images/Laufey(photo1).webp"
+              alt="Laufey"
+              class="laufey-photo"
+            />
+
             <div>
-                <p class="section-label">A MATTER OF TIME TOUR</p>
-                <h1>A Matter<br>of Time Tour</h1>
-                <p>
-                    Celebrate Laufey's A Matter of Time era live. The tour is inspired by
-                    her 2025 album, bringing its orchestral pop, jazz influences
-                    and intimate storytelling to the concert stage.
+              <h1 class="laufey-heading">
+                Laufey
+                <span>♫</span>
+              </h1>
+
+              <p class="laufey-description">
+                An enchanting evening of orchestral pop, jazz influences and
+                timeless storytelling. Experience the magic of Laufey's A Matter
+                of Time era.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="countdown-box">
+          <span>Concert Countdown</span>
+
+          <strong>Coming Soon</strong>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-bottom: 2rem">
+        <h2>
+          The <span class="laufey-highlight">A Matter of Time</span> Experience
+        </h2>
+
+        <p style="color: var(--text-muted); line-height: 1.9">
+          Step into Laufey's musical world, where classical arrangements meet
+          modern jazz and contemporary pop. The A Matter of Time era explores
+          love, uncertainty and the beautiful complexity of growing up. Expect
+          captivating vocals, sweeping arrangements and an unforgettable live
+          atmosphere.
+        </p>
+      </section>
+
+      <section class="panel" style="margin-bottom: 2rem">
+        <h2>
+          The Music Behind the <span class="laufey-highlight">Magic</span>
+        </h2>
+
+        <p class="section-intro">
+          Explore the albums that shaped Laufey's musical journey.
+        </p>
+
+        <div class="album-grid">
+          <article class="album-card">
+            <img
+              src="images/Everything I Know About Love.jpg"
+              alt="Everything I Know About Love"
+            />
+
+            <h3>Everything I Know About Love</h3>
+
+            <p>2022 • Debut Album</p>
+          </article>
+
+          <article class="album-card">
+            <img src="images/Bewitched.jpg" alt="Bewitched" />
+
+            <h3>Bewitched</h3>
+
+            <p>2023 • Grammy-winning Album</p>
+          </article>
+
+          <article class="album-card">
+            <img
+              src="images/Laufey_-_A_Matter_of_Time.png"
+              alt="A Matter of Time"
+            />
+
+            <h3>A Matter of Time</h3>
+
+            <p>2025 • Latest Studio Album</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="detail-grid">
+        <section class="panel">
+          <h2>What to <span class="laufey-highlight">Expect</span></h2>
+
+          <ul class="setlist">
+            <li>
+              <span>Orchestral Arrangements</span>
+              <span class="laufey-highlight">Live Music</span>
+            </li>
+
+            <li>
+              <span>Jazz-inspired Performances</span>
+              <span class="laufey-highlight">Jazz</span>
+            </li>
+
+            <li>
+              <span>Romantic Storytelling</span>
+              <span class="laufey-highlight">Atmosphere</span>
+            </li>
+
+            <li>
+              <span>Fan Favourite Songs</span>
+              <span class="laufey-highlight">Singalong</span>
+            </li>
+
+            <li>
+              <span>A Matter of Time Era</span>
+              <span class="laufey-highlight">Main Event</span>
+            </li>
+          </ul>
+
+          <p style="color: var(--text-muted); font-size: 0.9rem">
+            Setlist and performance details are subject to change.
+          </p>
+        </section>
+
+        <section class="panel" id="tickets">
+          <h2>Choose Your <span class="laufey-highlight">Tickets</span></h2>
+
+          <div class="tier-list">
+            <div
+              class="tier-card selected"
+              data-tier="General Admission"
+              data-price="89"
+            >
+              <div>
+                <strong>General Admission</strong>
+
+                <p style="font-size: 0.85rem; color: var(--text-muted)">
+                  Standard concert entry
                 </p>
-                <p>
-                    Explore tour ticket options, learn about the album behind the tour
-                    and register your interest in a performance.
+              </div>
+
+              <span class="tier-price">$89</span>
+            </div>
+
+            <div
+              class="tier-card"
+              data-tier="Reserved Seating"
+              data-price="129"
+            >
+              <div>
+                <strong>Reserved Seating</strong>
+
+                <p style="font-size: 0.85rem; color: var(--text-muted)">
+                  Premium assigned seating
                 </p>
-                <a href="#tickets" class="btn btn-primary">Explore Tour Tickets</a>
+              </div>
+
+              <span class="tier-price">$129</span>
             </div>
 
-            <!-- Put your downloaded artist photo in the images folder using this filename. -->
-            <img src="images/laufey(photo1).webp" alt="Laufey performing or posing for an artist photograph">
-        </section>
+            <div class="tier-card" data-tier="VIP Experience" data-price="249">
+              <div>
+                <strong>VIP Experience</strong>
 
-        <section class="laufey-section">
-            <h2>About the A Matter of Time Tour</h2>
-            <p>
-                The A Matter of Time Tour is centred on Laufey's third studio album,
-                A Matter of Time (2025). The album explores love, uncertainty
-                and the passage of time through her blend of jazz, classical
-                arrangements and modern pop. The live experience highlights
-                the album's rich sound while also celebrating fan-favourite
-                songs from her earlier releases.
-            </p>
-        </section>
+                <p style="font-size: 0.85rem; color: var(--text-muted)">
+                  Exclusive premium package
+                </p>
+              </div>
 
-        <section class="laufey-section">
-            <h2>What to Expect</h2>
-            <p>
-                The A Matter of Time Tour celebrates the sound and themes of
-                Laufey's album, alongside music from her earlier catalogue.
-                Expect a live performance shaped by sweeping arrangements,
-                jazz-inspired moments and heartfelt songwriting. The exact
-                setlist and production may vary from one show to another.
-            </p>
-        </section>
-
-        <section class="laufey-section">
-            <h2>The Music Behind the Tour</h2>
-            <div class="album-grid">
-                <article class="album-card">
-                    <img src="images/Everything I Know About Love.jpg" alt="Everything I Know About Love album artwork">
-                    <h3>Everything I Know About Love (2022)</h3>
-                    <p>Her 2022 debut album, introducing listeners to her romantic jazz-pop sound.</p>
-                </article>
-
-                <article class="album-card">
-                    <img src="images/Bewitched.jpg" alt="Bewitched album artwork">
-                    <h3>Bewitched (2023)</h3>
-                    <p>The 2023 album that expanded her orchestral jazz-pop style and storytelling.</p>
-                </article>
-
-                <article class="album-card">
-                    <img src="images/Laufey_-_A_Matter_of_Time.png" alt="A Matter Of Time album artwork">
-                    <h3>A Matter Of Time (2025)</h3>
-                    <p>The 2025 album at the centre of the A Matter of Time Tour, exploring love, change and uncertainty.</p>
-                </article>
+              <span class="tier-price">$249</span>
             </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ticket-qty"> Number of Tickets </label>
+
+            <input type="number" id="ticket-qty" value="1" min="1" max="8" />
+          </div>
+
+          <div class="summary-row">
+            <span>Service Fee ($12.50 each)</span>
+
+            <span id="fee-display">$12.50</span>
+          </div>
+
+          <div class="summary-total">
+            <span>Total</span>
+
+            <span id="total-price">$101.50</span>
+          </div>
+
+          <button
+            id="proceed-checkout"
+            data-artist-name="Laufey"
+            class="btn-concert"
+            style="width: 100%; margin-top: 1.5rem"
+          >
+            Secure Your Tickets ♡
+          </button>
         </section>
-
-        <section class="laufey-section" id="tickets">
-            <h2>Book Your A Matter of Time Tour Tickets</h2>
-            <p>
-                Choose your ticket type and quantity, review your total, and complete
-                the checkout below without leaving this page. Prices shown are in Canadian dollars and vary by location.
-            </p>
-
-            <form id="checkout-form" class="checkout-layout">
-                <div class="checkout-panel">
-                    <h3>1. Choose Your Tickets</h3>
-
-                    <label for="show-date">Select a tour date</label>
-                    <select id="show-date" name="showDate" required>
-                        <option value="">Choose a concert date</option>
-                        <option value="Toronto ">Toronto, ON —  October 19th (Day 1), 2025</option>
-                        <option value="Toronto ">Toronto, ON —  October 20th (Day 2), 2025</option>
-                        <option value="Vancouver ">Vancouver, BC —  October 2nd, 2025</option>
-                    </select>
-
-                    <div class="ticket-options">
-                        <div class="ticket-option">
-                            <label>
-                                <input type="radio" name="ticketType" value="general" data-price="89" checked>
-                                <span><strong>General Admission</strong><br><small>Standard concert entry</small></span>
-                            </label>
-                            <strong>$89.00</strong>
-                        </div>
-                        <div class="ticket-option">
-                            <label>
-                                <input type="radio" name="ticketType" value="reserved" data-price="129">
-                                <span><strong>Reserved Seating</strong><br><small>Choose an assigned seat</small></span>
-                            </label>
-                            <strong>$129.00</strong>
-                        </div>
-                        <div class="ticket-option">
-                            <label>
-                                <input type="radio" name="ticketType" value="vip" data-price="249">
-                                <span><strong>VIP Package</strong><br><small>Premium package experience</small></span>
-                            </label>
-                            <strong>$249.00</strong>
-                        </div>
-                    </div>
-
-                    <label for="ticket-quantity">Number of tickets</label>
-                    <input type="number" id="ticket-quantity" name="quantity" min="1" max="10" value="1" required>
-
-                    <h3 style="margin-top:1.7rem;">2. Your Information</h3>
-                    <div class="checkout-fields">
-                        <div>
-                            <label for="buyer-name">Full name</label>
-                            <input type="text" id="buyer-name" name="name" placeholder="Your full name" autocomplete="name" required>
-                        </div>
-                        <div>
-                            <label for="buyer-email">Email address</label>
-                            <input type="email" id="buyer-email" name="email" placeholder="name@example.com" autocomplete="email" required>
-                        </div>
-                    </div>
-
-                    <h3 style="margin-top:1.7rem;">3. Payment Details</h3>
-                    <label for="card-name">Name on card</label>
-                    <input type="text" id="card-name" name="cardName" placeholder="Name shown on card" autocomplete="cc-name" required>
-
-                    <label for="card-number">Card number</label>
-                    <input type="text" id="card-number" name="cardNumber" placeholder="Example: 0000 0000 0000 0000"
-                           inputmode="numeric" autocomplete="off" pattern="[0-9 ]{12,23}" required>
-
-                    <div class="checkout-fields">
-                        <div>
-                            <label for="card-expiry">Expiry date</label>
-                            <input type="text" id="card-expiry" name="cardExpiry" placeholder="MM/YY" pattern="(0[1-9]|1[0-2])\/[0-9]{2}" required>
-                        </div>
-                        <div>
-                            <label for="card-cvv">Security code</label>
-                            <input type="password" id="card-cvv" name="cardCvv" placeholder="CVV" inputmode="numeric" pattern="[0-9]{3,4}" maxlength="4" required>
-                        </div>
-                    </div>
-                    <button class="checkout-button" type="submit">Complete Checkout</button>
-                    <div id="checkout-confirmation" role="status" aria-live="polite"></div>
-                </div>
-
-                <aside class="order-summary">
-                    <h3>Your Order Summary</h3>
-                    <div class="summary-line">
-                        <span>Event</span>
-                        <strong>A Matter of Time Tour</strong>
-                    </div>
-                    <div class="summary-line">
-                        <span>Location</span>
-                        <strong id="summary-date">Not selected</strong>
-                    </div>
-                    <div class="summary-line">
-                        <span>Ticket type</span>
-                        <strong id="summary-type">General Admission</strong>
-                    </div>
-                    <div class="summary-line">
-                        <span>Price per ticket</span>
-                        <strong id="summary-price">$89.00</strong>
-                    </div>
-                    <div class="summary-line">
-                        <span>Quantity</span>
-                        <strong id="summary-quantity">1</strong>
-                    </div>
-                    <div class="summary-line">
-                        <span>Subtotal</span>
-                        <strong id="summary-subtotal">$89.00</strong>
-                    </div>
-                    <div class="summary-line">
-                        <span>Estimated fees</span>
-                        <strong id="summary-fees">$8.90</strong>
-                    </div>
-                    <div class="summary-total">
-                        <span>Total (CAD)</span>
-                        <span id="summary-total">$97.90</span>
-                    </div>
-                    <p class="demo-note">
-                        All purchases are final and we hope you enjoy the concert lauvers!🥳
-                    </p>
-                </aside>
-            </form>
-        </section>
-
-        <script>
-          
-            const checkoutForm = document.getElementById('checkout-form');
-            const ticketQuantity = document.getElementById('ticket-quantity');
-            const showDate = document.getElementById('show-date');
-            const ticketChoices = document.querySelectorAll('input[name="ticketType"]');
-
-            function updateOrderSummary() {
-                const selectedTicket = document.querySelector('input[name="ticketType"]:checked');
-                const price = Number(selectedTicket.dataset.price);
-                const quantity = Math.max(1, Math.min(10, Number(ticketQuantity.value) || 1));
-                const subtotal = price * quantity;
-                const fees = subtotal * 0.10;
-                const total = subtotal + fees;
-
-                ticketQuantity.value = quantity;
-                document.getElementById('summary-date').textContent =
-                    showDate.value || 'Not selected';
-                document.getElementById('summary-type').textContent =
-                    selectedTicket.parentElement.querySelector('strong').textContent;
-                document.getElementById('summary-price').textContent =
-                    '$' + price.toFixed(2);
-                document.getElementById('summary-quantity').textContent = quantity;
-                document.getElementById('summary-subtotal').textContent =
-                    '$' + subtotal.toFixed(2);
-                document.getElementById('summary-fees').textContent =
-                    '$' + fees.toFixed(2);
-                document.getElementById('summary-total').textContent =
-                    '$' + total.toFixed(2);
-            }
-
-            ticketChoices.forEach(choice => choice.addEventListener('change', updateOrderSummary));
-            ticketQuantity.addEventListener('input', updateOrderSummary);
-            showDate.addEventListener('change', updateOrderSummary);
-
-            checkoutForm.addEventListener('submit', function(event) {
-                event.preventDefault();
-
-                if (!checkoutForm.reportValidity()) return;
-
-                const selectedTicket = document.querySelector('input[name="ticketType"]:checked');
-                const quantity = Number(ticketQuantity.value);
-                const total = Number(selectedTicket.dataset.price) * quantity * 1.10;
-                const confirmation = document.getElementById('checkout-confirmation');
-
-                confirmation.style.display = 'block';
-                confirmation.innerHTML =
-                    '<strong>Order complete!</strong><br>' +
-                    'Thank you, ' + document.getElementById('buyer-name').value.replace(/[&<>"']/g, '') +
-                    '. Your order for ' + quantity + ' ' +
-                    selectedTicket.parentElement.querySelector('strong').textContent +
-                    ' ticket(s) has been completed. Total: $' + total.toFixed(2) +
-                    ' CAD. Have a great time at the concert! 🎶';
-                confirmation.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            });
-
-            updateOrderSummary();
-        </script>
-
-        <section class="laufey-section">
-            <h2>Explore More on Concert Central</h2>
-            <div class="page-links">
-                <a href="index.html">Home</a>
-                <a href="justinb.html">Justin Bieber</a>
-                <a href="tems.html">Tems</a>
-                <a href="carti.html">Playboi Carti</a>
-                <a href="concerts.html">Concert Schedule</a>
-                <a href="contact.html">Contact Us</a>
-            </div>
-        </section>
+      </div>
     </main>
 
-    <footer class="footer">
-        <a href="index.html" class="logo">CONCERT<span>CENTRAL</span></a>
-        <p>Discover the artists. Explore the music. Experience the moment.</p>
-        <div class="footer-links">
-            <a href="index.html">Home</a>
-            <a href="concerts.html">Concerts</a>
-            <a href="contact.html">Contact Us</a>
-        </div>
-        <p class="copyright">&copy; 2026 Concert Central. All Rights Reserved.</p>
+    <footer>
+      <p>© 2026 Concert-Central Live Entertainment.</p>
+
+      <p style="margin-top: 8px">
+        Discover the artists. Explore the music. Experience the moment.
+      </p>
     </footer>
-</body>
+
+    <script src="js/tickets.js"></script>
+  </body>
 </html>

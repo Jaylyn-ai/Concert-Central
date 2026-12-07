@@ -1,81 +1,180 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>All Shows | Concert-Central</title>
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
-  <nav>
-    <a href="index.html" class="logo">CONCERT-CENTRAL</a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="concerts.html" class="active">All Shows</a></li>
-      <li><a href="contact.html">VIP & Support</a></li>
-    </ul>
-  </nav>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="The full 2026-2027 Concert-Central tour schedule with dates, venues and ticket prices."
+    />
+    <title>All Shows | Concert-Central</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="logo">CONCERT-CENTRAL</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="concerts.html" class="active">All Shows</a></li>
+        <li><a href="laufey.html">Laufey</a></li>
+        <li><a href="tems.html">Tems</a></li>
+        <li><a href="justinb.html">Justin Bieber</a></li>
+        <li><a href="carti.html">Playboi Carti</a></li>
+        <li><a href="contact.html">VIP &amp; Support</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+      </ul>
+    </nav>
 
-  <main>
-    <div style="text-align: center; margin-bottom: 2.5rem;">
-      <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem;">2026 Tour Schedule</h1>
-      <p style="color: var(--text-muted);">Filter by vibe and grab your passes before tiers sell out.</p>
-    </div>
+    <main>
+      <div style="text-align: center; margin-bottom: 2.5rem">
+        <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem">
+          2026 Tour Schedule
+        </h1>
+        <p style="color: var(--text-muted)">
+          Filter by vibe and grab your passes before tiers sell out.
+        </p>
+      </div>
 
-    <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all">All Genres</button>
-      <button class="filter-btn" data-filter="jazz">Jazz & Orchestral</button>
-      <button class="filter-btn" data-filter="alte">Alté & R&B</button>
-      <button class="filter-btn" data-filter="pop">Stadium Pop</button>
-    </div>
+      <div class="filter-bar">
+        <button type="button" class="filter-btn active" data-filter="all">
+          All Genres
+        </button>
+        <button type="button" class="filter-btn" data-filter="jazz">
+          Jazz &amp; Orchestral
+        </button>
+        <button type="button" class="filter-btn" data-filter="alte">
+          Alté &amp; R&amp;B
+        </button>
+        <button type="button" class="filter-btn" data-filter="pop">
+          Stadium Pop
+        </button>
+        <button type="button" class="filter-btn" data-filter="rap">
+          Rap &amp; Rage
+        </button>
+      </div>
 
-    <div class="artist-grid" id="shows-grid">
-      <article class="artist-card" data-category="jazz">
-        <div>
-          <span class="genre-tag">Jazz & Orchestral</span>
-          <h3>Laufey</h3>
-          <div class="tour-name">Dec 18, 2026 • Massey Hall</div>
-          <p>Doors: 7:00 PM | Dress Code: Vintage Velvet & Ribbons</p>
+      <div class="artist-grid" id="shows-grid">
+        <article class="artist-card" data-category="jazz">
+          <div>
+            <span class="genre-tag">Jazz &amp; Orchestral</span>
+            <h3>Laufey</h3>
+            <div class="tour-name">Dec 18, 2026 • Massey Hall</div>
+            <p>Doors: 7:00 PM | Dress Code: Vintage Velvet &amp; Ribbons</p>
+          </div>
+          <a href="laufey.html" class="btn-concert" style="text-align: center"
+            >Select Seats ($89+)</a
+          >
+        </article>
+
+        <article class="artist-card" data-category="alte">
+          <div>
+            <span class="genre-tag">Alté &amp; R&amp;B</span>
+            <h3>Tems</h3>
+            <div class="tour-name">Jan 14, 2027 • History Live</div>
+            <p>Doors: 8:00 PM | Dress Code: Golden Hour &amp; Earth Tones</p>
+          </div>
+          <a href="tems.html" class="btn-concert" style="text-align: center"
+            >Select Seats ($95+)</a
+          >
+        </article>
+
+        <article class="artist-card" data-category="pop">
+          <div>
+            <span class="genre-tag">Stadium Pop</span>
+            <h3>Justin Bieber</h3>
+            <div class="tour-name">Feb 05, 2027 • Scotiabank Arena</div>
+            <p>Doors: 6:30 PM | Includes LED Sync Wristband</p>
+          </div>
+          <a href="justinb.html" class="btn-concert" style="text-align: center"
+            >Select Seats ($120+)</a
+          >
+        </article>
+
+        <article class="artist-card" data-category="rap">
+          <div>
+            <span class="genre-tag">Rap &amp; Rage</span>
+            <h3>Playboi Carti</h3>
+            <div class="tour-name">Mar 12, 2027 • Massey Hall</div>
+            <p>Doors: 7:30 PM | Dress Code: Casual Chic</p>
+          </div>
+          <a href="carti.html" class="btn-concert" style="text-align: center"
+            >Select Seats ($95+)</a
+          >
+        </article>
+      </div>
+
+      <section style="margin-top: 4rem">
+        <h2 style="font-size: 1.8rem">Schedule at a Glance</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption>
+              Concert-Central tour dates, venues and starting ticket prices
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Artist</th>
+                <th scope="col">Venue</th>
+                <th scope="col">Doors</th>
+                <th scope="col">Tickets From</th>
+                <th scope="col">Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Dec 18, 2026</th>
+                <td>Laufey</td>
+                <td>Massey Hall</td>
+                <td>7:00 PM</td>
+                <td>$89</td>
+                <td><a href="laufey.html">View show</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Jan 14, 2027</th>
+                <td>Tems</td>
+                <td>History Live</td>
+                <td>8:00 PM</td>
+                <td>$95</td>
+                <td><a href="tems.html">View show</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Feb 05, 2027</th>
+                <td>Justin Bieber</td>
+                <td>Scotiabank Arena</td>
+                <td>6:30 PM</td>
+                <td>$120</td>
+                <td><a href="justinb.html">View show</a></td>
+              </tr>
+              <tr>
+                <th scope="row">Mar 12, 2027</th>
+                <td>Playboi Carti</td>
+                <td>Massey Hall</td>
+                <td>7:30 PM</td>
+                <td>$95</td>
+                <td><a href="carti.html">View show</a></td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <a href="laufey.html" class="btn-concert" style="text-align: center;">Select Seats ($89+)</a>
-      </article>
+      </section>
+    </main>
 
-      <article class="artist-card" data-category="alte">
-        <div>
-          <span class="genre-tag">Alté & R&B</span>
-          <h3>Tems</h3>
-          <div class="tour-name">Jan 14, 2027 • History Live</div>
-          <p>Doors: 8:00 PM | Dress Code: Golden Hour & Earth Tones</p>
-        </div>
-        <a href="tems.html" class="btn-concert" style="text-align: center;">Select Seats ($95+)</a>
-      </article>
+    <footer>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="concerts.html">All Shows</a></li>
+        <li><a href="laufey.html">Laufey</a></li>
+        <li><a href="tems.html">Tems</a></li>
+        <li><a href="justinb.html">Justin Bieber</a></li>
+        <li><a href="carti.html">Playboi Carti</a></li>
+        <li><a href="contact.html">VIP &amp; Support</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+      </ul>
+      <p>
+        &copy; 2026 Concert-Central Live Entertainment. All rights reserved.
+      </p>
+    </footer>
 
-      <article class="artist-card" data-category="pop">
-        <div>
-          <span class="genre-tag">Stadium Pop</span>
-          <h3>Justin Bieber</h3>
-          <div class="tour-name">Feb 05, 2027 • Scotiabank Arena</div>
-          <p>Doors: 6:30 PM | Includes LED Sync Wristband</p>
-        </div>
-        <a href="justinb.html" class="btn-concert" style="text-align: center;">Select Seats ($120+)</a>
-      </article>
-
-      <article class="artist-card" data-category="jazz">
-        <div>
-          <span class="genre-tag">Stadium Pop & R&B</span>
-          <h3>Playboi Carti</h3>
-          <div class="tour-name">Mar 12, 2027 • Massey Hall</div>
-          <p>Doors: 7:30 PM | Dress Code: Casual Chic</p>
-        </div>
-        <a href="carti.html" class="btn-concert" style="text-align: center;">Select Seats ($95+)</a>
-      </article>
-    </div>
-  </main>
-
-  <footer>
-    <p>&copy; 2026 Concert-Central Live Entertainment. All rights reserved.</p>
-  </footer>
-
-  <script src="js/tickets.js"></script>
-</body>
+    <script src="js/tickets.js"></script>
+  </body>
 </html>

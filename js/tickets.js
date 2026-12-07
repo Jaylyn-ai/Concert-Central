@@ -98,6 +98,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
+    // Keyboard access: tier cards are focusable and Enter / Space selects them
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
+
   });
 
   // Calculate the starting price
@@ -149,32 +159,60 @@ document.addEventListener('DOMContentLoaded', () => {
       `$${params.get('total') || '97.50'}`;
 
     const checkoutForm = document.getElementById('checkout-form');
+    const feedback = document.getElementById('checkout-feedback');
 
     checkoutForm?.addEventListener('submit', (e) => {
 
       e.preventDefault();
+      Validate.clearErrors(checkoutForm, feedback);
 
-      const name = document.getElementById('full-name').value.trim();
-      const email = document.getElementById('attendee-email').value.trim();
-      const feedback = document.getElementById('checkout-feedback');
+      const nameInput = document.getElementById('full-name');
+      const emailInput = document.getElementById('attendee-email');
+      const confirmInput = document.getElementById('confirm-email');
+      const ageInput = document.getElementById('attendee-age');
+      const termsInput = document.getElementById('terms');
 
-      if (name === "") {
-        feedback.textContent = "Please enter your full name.";
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+
+      // REQUIRED: full name
+      if (Validate.isEmpty(name)) {
+        Validate.fail(nameInput, feedback, "Please enter your full name.");
         return;
       }
 
-      if (email === "") {
-        feedback.textContent = "Please enter your email.";
+      // REQUIRED: email
+      if (Validate.isEmpty(email)) {
+        Validate.fail(emailInput, feedback, "Please enter your email.");
         return;
       }
 
-      if (!email.includes("@") || !email.includes(".")) {
-        feedback.textContent = "Please enter a valid email.";
+      // SPECIFIC FORMAT: email
+      if (!Validate.isEmail(email)) {
+        Validate.fail(emailInput, feedback, "Please enter a valid email.");
         return;
       }
 
-      feedback.textContent =
-        `Confirmed! Mobile QR passes for ${summaryArtist.textContent} have been sent to ${email} for ${name}.`;
+      // SPECIFIC VALUE: confirmation email must match the first one
+      if (!Validate.equals(email, confirmInput.value)) {
+        Validate.fail(confirmInput, feedback, "The confirmation email does not match.");
+        return;
+      }
+
+      // NUMBER IN RANGE: age (16 - 100)
+      if (!Validate.inRange(ageInput.value, 16, 100)) {
+        Validate.fail(ageInput, feedback, "Age must be a whole number between 16 and 100.");
+        return;
+      }
+
+      // REQUIRED: terms must be accepted
+      if (!termsInput.checked) {
+        Validate.fail(termsInput, feedback, "You must accept the ticket terms to continue.");
+        return;
+      }
+
+      Validate.succeed(feedback,
+        `Confirmed! Mobile QR passes for ${summaryArtist.textContent} have been sent to ${email} for ${name}.`);
 
       checkoutForm.reset();
 

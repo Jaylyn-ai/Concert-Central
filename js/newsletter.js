@@ -7,20 +7,23 @@ document.addEventListener('DOMContentLoaded', () => {
   form.addEventListener('submit', (e) => {
 
     e.preventDefault();
+    Validate.clearErrors(form, feedback);
 
     const email = emailInput.value.trim();
 
-    if (email === "") {
-      feedback.textContent = "Please enter your email address.";
+    // REQUIRED
+    if (Validate.isEmpty(email)) {
+      Validate.fail(emailInput, feedback, "Please enter your email address.");
       return;
     }
 
-    if (!email.includes("@") || !email.includes(".")) {
-      feedback.textContent = "Please enter a valid email address.";
+    // SPECIFIC FORMAT
+    if (!Validate.isEmail(email)) {
+      Validate.fail(emailInput, feedback, "Please enter a valid email address.");
       return;
     }
 
-    feedback.textContent = "Thank you for joining our VIP list!";
+    Validate.succeed(feedback, "Thank you for joining our VIP list!");
 
     form.reset();
 

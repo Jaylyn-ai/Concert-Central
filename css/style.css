@@ -1,4 +1,3 @@
-/* === CONCERT-CENTRAL: MIDNIGHT ARENA THEME === */
 :root {
   --bg-dark: #09090b;
   --bg-card: rgba(24, 24, 27, 0.78);
@@ -33,13 +32,39 @@ body[data-artist="justin"] {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Form controls do not inherit fonts by default, so force it */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Screen-reader-only text (used for hidden form labels) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 body {
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   background-color: var(--bg-dark);
+  /* Fallback for browsers without color-mix() support */
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(139, 92, 246, 0.22), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(236, 72, 153, 0.18), transparent 45%);
   color: var(--text-main);
-  background-image: 
+  /* Preferred version: follows each artist page's colour palette */
+  background-image:
     radial-gradient(circle at 15% 15%, color-mix(in srgb, var(--primary-neon) 22%, transparent), transparent 45%),
     radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--secondary-neon) 18%, transparent), transparent 45%);
   min-height: 100vh;
@@ -56,8 +81,11 @@ nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
   padding: 1.1rem 6%;
   background: rgba(9, 9, 11, 0.85);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--glass-border);
 }
@@ -69,17 +97,18 @@ nav {
   text-decoration: none;
   background: linear-gradient(90deg, var(--primary-neon), var(--secondary-neon));
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .nav-links {
   display: flex;
-  gap: 1.8rem;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.4rem;
   list-style: none;
 }
 
-.nav-links a,
-.navbar a {
+.nav-links a {
   color: var(--text-muted);
   text-decoration: none;
   font-weight: 600;
@@ -88,9 +117,7 @@ nav {
 }
 
 .nav-links a:hover,
-.nav-links a.active,
-.navbar a:hover,
-.navbar a.active {
+.nav-links a.active {
   color: var(--text-main);
 }
 
@@ -173,12 +200,14 @@ main {
   border: none;
   cursor: pointer;
   transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  box-shadow: 0 4px 20px rgba(236, 72, 153, 0.4);
   box-shadow: 0 4px 20px color-mix(in srgb, var(--secondary-neon) 40%, transparent);
 }
 
 .btn-concert:hover {
   transform: translateY(-2px) scale(1.03);
   filter: brightness(1.12);
+  box-shadow: 0 8px 28px rgba(139, 92, 246, 0.6);
   box-shadow: 0 8px 28px color-mix(in srgb, var(--primary-neon) 60%, transparent);
 }
 
@@ -221,6 +250,7 @@ main {
 .artist-card:hover {
   transform: translateY(-8px);
   border-color: var(--primary-neon);
+  box-shadow: 0 15px 35px -10px rgba(139, 92, 246, 0.45);
   box-shadow: 0 15px 35px -10px color-mix(in srgb, var(--primary-neon) 45%, transparent);
 }
 
@@ -232,6 +262,7 @@ main {
   letter-spacing: 1px;
   padding: 0.3rem 0.75rem;
   border-radius: 6px;
+  background: rgba(139, 92, 246, 0.2);
   background: color-mix(in srgb, var(--primary-neon) 20%, transparent);
   color: var(--primary-neon);
   margin-bottom: 0.8rem;
@@ -386,7 +417,9 @@ main {
 
 .tier-card.selected {
   border-color: var(--accent-gold);
+  background: rgba(245, 158, 11, 0.12);
   background: color-mix(in srgb, var(--accent-gold) 12%, transparent);
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
   box-shadow: 0 0 20px color-mix(in srgb, var(--accent-gold) 25%, transparent);
 }
 
@@ -486,4 +519,167 @@ footer {
   color: var(--text-muted);
   font-size: 0.9rem;
   margin-top: 4rem;
+}
+
+/* ==========================================================
+   ADDED: shared components for the new tables, forms,
+   JavaScript validation messages and artist images
+   ========================================================== */
+
+/* Card / hero images (relative paths: images/...) */
+.card-photo {
+  display: block;
+  width: 100%;
+  height: 190px;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* Responsive table wrapper: the table scrolls inside the box on phones */
+.table-wrap {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+}
+
+.data-table caption {
+  padding: 1rem 1.2rem;
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.85rem 1.1rem;
+  border-top: 1px solid var(--glass-border);
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.data-table thead th {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--accent-gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.78rem;
+}
+
+.data-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.data-table a {
+  color: var(--primary-neon);
+  font-weight: 700;
+}
+
+/* Ordered "how it works" list */
+.steps-list {
+  display: grid;
+  gap: 1rem;
+  margin: 1.5rem 0 0 1.4rem;
+  color: var(--text-muted);
+}
+
+.steps-list strong {
+  color: var(--text-main);
+}
+
+/* Fieldsets, radio groups and checkboxes inside forms */
+fieldset {
+  margin-bottom: 1.2rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+}
+
+legend {
+  padding: 0 0.5rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.form-group .choice-row label,
+.form-group label.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.form-group .choice-row input,
+.form-group label.check-label input {
+  width: auto;
+  padding: 0;
+  accent-color: var(--primary-neon);
+}
+
+/* JavaScript validation states (set by js/validation.js) */
+.form-group input.invalid,
+.form-group select.invalid,
+.form-group textarea.invalid,
+.newsletter-form input.invalid {
+  border-color: #fb7185;
+}
+
+.feedback-msg.error {
+  color: #fb7185;
+}
+
+.feedback-msg.success {
+  color: #4ade80;
+}
+
+/* Footer links + address block */
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.4rem;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+  list-style: none;
+}
+
+.footer-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--text-main);
+}
+
+address {
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+/* Small screens: stack the nav and tighten cards */
+@media (max-width: 700px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
 }

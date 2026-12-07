@@ -1,57 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VIP & Support | Concert-Central</title>
-  <link rel="stylesheet" href="css/style.css" />
-</head>
-<body>
-  <nav>
-    <a href="index.html" class="logo">CONCERT-CENTRAL</a>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="concerts.html">All Shows</a></li>
-      <li><a href="contact.html" class="active">VIP & Support</a></li>
-    </ul>
-  </nav>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Contact the Concert-Central box office for VIP suites, accessible seating and ticket help."
+    />
+    <title>VIP &amp; Support | Concert-Central</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="index.html" class="logo">CONCERT-CENTRAL</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="concerts.html">All Shows</a></li>
+        <li><a href="laufey.html">Laufey</a></li>
+        <li><a href="tems.html">Tems</a></li>
+        <li><a href="justinb.html">Justin Bieber</a></li>
+        <li><a href="carti.html">Playboi Carti</a></li>
+        <li><a href="contact.html" class="active">VIP &amp; Support</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+      </ul>
+    </nav>
 
-  <main>
-    <div style="max-width: 650px; margin: 0 auto;">
-      <h1 style="margin-bottom: 0.5rem;">Box Office & VIP Concierge</h1>
-      <p style="color: var(--text-muted); margin-bottom: 2rem;">Need accessible seating, group suite bookings, or ticket transfer help? Send us a note.</p>
+    <main>
+      <div style="max-width: 650px; margin: 0 auto">
+        <h1 style="margin-bottom: 0.5rem">Box Office &amp; VIP Concierge</h1>
+        <p style="color: var(--text-muted); margin-bottom: 2rem">
+          Need accessible seating, group suite bookings, or ticket transfer
+          help? Send us a note.
+        </p>
 
-      <form id="inquiry-form" class="panel" novalidate>
-        <div class="form-group">
-          <label for="inquiry-name">Your Name</label>
-          <input type="text" id="inquiry-name"/>
-        </div>
-        <div class="form-group">
-          <label for="inquiry-email">Email Address</label>
-          <input type="email" id="inquiry-email"/>
-        </div>
-        <div class="form-group">
-          <label for="inquiry-topic">Inquiry Type</label>
-          <select id="inquiry-topic">
-            <option value="vip">VIP Suite & Group Packages</option>
-            <option value="access">Accessibility & Mobility Seating</option>
-            <option value="order">Existing Ticket Order</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="inquiry-message">Message</label>
-          <textarea id="inquiry-message" rows="4" placeholder="Tell us which show you're attending..."></textarea>
-        </div>
-        <button type="submit" class="btn-concert" style="width: 100%;">Send to Box Office</button>
-        <div id="inquiry-feedback" class="feedback-msg"></div>
-      </form>
-    </div>
-  </main>
+        <form id="inquiry-form" class="panel" novalidate>
+          <div class="form-group">
+            <label for="inquiry-name">Your Name</label>
+            <input
+              type="text"
+              id="inquiry-name"
+              name="name"
+              autocomplete="name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="inquiry-email">Email Address</label>
+            <input
+              type="email"
+              id="inquiry-email"
+              name="email"
+              autocomplete="email"
+            />
+          </div>
+          <div class="form-group">
+            <label for="inquiry-topic">Inquiry Type</label>
+            <select id="inquiry-topic" name="topic">
+              <option value="vip">VIP Suite &amp; Group Packages</option>
+              <option value="access">
+                Accessibility &amp; Mobility Seating
+              </option>
+              <option value="order">Existing Ticket Order</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inquiry-guests">Number of Guests (1 to 20)</label>
+            <input type="number" id="inquiry-guests" name="guests" value="1" />
+          </div>
+          <div class="form-group">
+            <fieldset>
+              <legend>Preferred Contact Method</legend>
+              <div class="choice-row">
+                <label
+                  ><input type="radio" name="contactMethod" value="email" />
+                  Email</label
+                >
+                <label
+                  ><input type="radio" name="contactMethod" value="phone" />
+                  Phone call</label
+                >
+                <label
+                  ><input type="radio" name="contactMethod" value="text" /> Text
+                  message</label
+                >
+              </div>
+            </fieldset>
+          </div>
+          <div class="form-group">
+            <label for="inquiry-message">Message</label>
+            <textarea
+              id="inquiry-message"
+              name="message"
+              rows="4"
+              placeholder="Tell us which show you're attending..."
+            ></textarea>
+          </div>
+          <button type="submit" class="btn-concert" style="width: 100%">
+            Send to Box Office
+          </button>
+          <div
+            id="inquiry-feedback"
+            class="feedback-msg"
+            role="status"
+            aria-live="polite"
+          ></div>
+        </form>
 
-  <footer>
-    <p>&copy; 2026 Concert-Central Live Entertainment.</p>
-  </footer>
+        <address style="margin-top: 2rem">
+          <strong style="color: var(--text-main)"
+            >Concert-Central Box Office</strong
+          ><br />
+          Toronto, Ontario, Canada<br />
+          Open daily, 10:00 AM to 8:00 PM
+        </address>
+      </div>
+    </main>
 
-  <script src="js/inquiry.js"></script>
-</body>
+    <footer>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="concerts.html">All Shows</a></li>
+        <li><a href="laufey.html">Laufey</a></li>
+        <li><a href="tems.html">Tems</a></li>
+        <li><a href="justinb.html">Justin Bieber</a></li>
+        <li><a href="carti.html">Playboi Carti</a></li>
+        <li><a href="contact.html">VIP &amp; Support</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+      </ul>
+      <p>
+        &copy; 2026 Concert-Central Live Entertainment. All rights reserved.
+      </p>
+    </footer>
+
+    <script src="js/validation.js"></script>
+    <script src="js/inquiry.js"></script>
+  </body>
 </html>

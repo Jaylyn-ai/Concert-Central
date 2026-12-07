@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Justin Bieber, The Arena Lights Experience: setlist, ticket tiers and countdown."
+    />
+    <title>Justin Bieber — The Arena Lights Experience | Concert-Central</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body data-artist="justin">
+    <nav>
+      <a href="index.html" class="logo">CONCERT-CENTRAL</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="concerts.html">All Shows</a></li>
+        <li><a href="laufey.html">Laufey</a></li>
+        <li><a href="tems.html">Tems</a></li>
+        <li><a href="justinb.html" class="active">Justin Bieber</a></li>
+        <li><a href="carti.html">Playboi Carti</a></li>
+        <li><a href="contact.html">VIP &amp; Support</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <section class="artist-header">
+        <div>
+          <span class="genre-tag">The Arena Lights Experience</span>
+          <h1
+            style="
+              font-size: 2.6rem;
+              display: flex;
+              align-items: center;
+              gap: 12px;
+            "
+          >
+            Justin Bieber
+            <img
+              src="images/jbieber.png"
+              alt="Justin Bieber tour poster"
+              style="
+                width: 55px;
+                height: 55px;
+                object-fit: cover;
+                border-radius: 50%;
+              "
+            />
+            <span class="equalizer"
+              ><span></span><span></span><span></span><span></span
+            ></span>
+          </h1>
+
+          <p style="color: var(--text-muted)">
+            Pyrotechnics &amp; LED Sync Wristbands • Doors:
+            <strong>6:30 PM, Scotiabank Arena</strong>
+          </p>
+        </div>
+        <div class="countdown-box">
+          <span>Stage Time Countdown</span>
+          <strong id="show-countdown" data-date="2027-02-05T20:00:00"
+            >Loading...</strong
+          >
+        </div>
+      </section>
+
+      <div class="detail-grid">
+        <div class="panel">
+          <h2>Anticipated Setlist &amp; Vibe</h2>
+          <ul class="setlist">
+            <li>
+              <span>01. Peaches</span>
+              <span style="color: var(--accent-gold)">Opener</span>
+            </li>
+            <li>
+              <span>02. Yummy</span>
+              <span style="color: var(--text-muted)">Choreography Break</span>
+            </li>
+            <li>
+              <span>03. Ghost</span>
+              <span style="color: var(--text-muted)">Crowd Singalong</span>
+            </li>
+            <li>
+              <span>04. Sorry</span>
+              <span style="color: var(--text-muted)">Pyro Moment</span>
+            </li>
+            <li>
+              <span>05. Love Yourself</span>
+              <span style="color: var(--accent-gold)">Encore</span>
+            </li>
+          </ul>
+          <p style="color: var(--text-muted); font-size: 0.9rem">
+            <strong>Stage Note:</strong> Every ticket includes an LED sync
+            wristband that lights up in time with the show.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h2>Select Ticket Tier</h2>
+          <div class="tier-list">
+            <div
+              class="tier-card selected"
+              data-tier="General Admission Floor"
+              data-price="120"
+            >
+              <div>
+                <strong>General Admission Floor</strong>
+                <p style="font-size: 0.85rem; color: var(--text-muted)">
+                  Standing room main floor
+                </p>
+              </div>
+              <span class="tier-price">$120</span>
+            </div>
+            <div class="tier-card" data-tier="Mezzanine VIP" data-price="195">
+              <div>
+                <strong>Mezzanine VIP</strong>
+                <p style="font-size: 0.85rem; color: var(--text-muted)">
+                  Private bar access + elevated view
+                </p>
+              </div>
+              <span class="tier-price">$195</span>
+            </div>
+            <div class="tier-card" data-tier="Front Pit" data-price="310">
+              <div>
+                <strong>Front Pit</strong>
+                <p style="font-size: 0.85rem; color: var(--text-muted)">
+                  Early entry + exclusive tour merch pack
+                </p>
+              </div>
+              <span class="tier-price">$310</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ticket-qty">Quantity</label>
+            <input type="number" id="ticket-qty" value="1" min="1" max="8" />
+          </div>
+
+          <div class="summary-row">
+            <span>Service &amp; Venue Fee ($12.50/ea)</span
+            ><span id="fee-display">$12.50</span>
+          </div>
+          <div class="summary-total">
+            <span>Total</span><span id="total-price">$132.50</span>
+          </div>
+
+          <button
+            type="button"
+            id="proceed-checkout"
+            data-artist-name="Justin Bieber"
+            class="btn-concert"
+            style="width: 100%; margin-top: 1.5rem"
+          >
+            Lock in Tickets
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <ul class="footer-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="concerts.html">All Shows</a></li>
+        <li><a href="laufey.html">Laufey</a></li>
+        <li><a href="tems.html">Tems</a></li>
+        <li><a href="justinb.html">Justin Bieber</a></li>
+        <li><a href="carti.html">Playboi Carti</a></li>
+        <li><a href="contact.html">VIP &amp; Support</a></li>
+        <li><a href="checkout.html">Checkout</a></li>
+      </ul>
+      <p>
+        &copy; 2026 Concert-Central Live Entertainment. All rights reserved.
+      </p>
+    </footer>
+
+    <script src="js/tickets.js"></script>
+  </body>
+</html>
