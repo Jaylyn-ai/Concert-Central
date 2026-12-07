@@ -265,14 +265,14 @@
   </head>
   <body>
     <nav>
-      <a class="logo" href="#top">CONCERT<span>•</span>CENTRAL</a>
-      <ul>
-        <li><a href="#top">Home</a></li>
-        <li><a href="#show-info">Show Info</a></li>
-        <li><a href="#tickets">Tickets</a></li>
-      </ul>
-    </nav>
-
+      <a href="index.html" class="logo">CONCERT-CENTRAL</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="concerts.html">All Shows</a></li>
+      <li><a href="contact.html">VIP & Support</a></li>
+      <li><a href="checkout.html">Checkout</a></li>
+    </ul>
+  </nav>
     <main id="top">
       <section class="hero">
         <div class="hero-content">
@@ -358,6 +358,7 @@
       const tickets = document.querySelectorAll(".ticket");
       const quantityInput = document.getElementById("quantity");
       let selectedTicket = document.querySelector(".ticket.selected");
+      quantityInput.addEventListener("input", updateTotal);
 
       function updateTotal() {
         let quantity = Number(quantityInput.value);
@@ -369,6 +370,7 @@
         document.getElementById("fee").textContent = "$" + fee.toFixed(2);
         document.getElementById("total").textContent = "$" + total.toFixed(2);
       }
+      quantityInput.addEventListener("input", updateTotal);
 
       tickets.forEach(function (ticket) {
         ticket.addEventListener("click", function () {
